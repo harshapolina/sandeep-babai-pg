@@ -72,9 +72,17 @@ export default function RegistrationEditPage() {
           maxUses: link.maxUses != null ? String(link.maxUses) : '',
         })
         const fc = link.formConfig || {}
+        const brandName =
+          !fc.brandName || /has\s*tracker/i.test(String(fc.brandName))
+            ? 'Cozy Nest Stays'
+            : fc.brandName
+        const title =
+          !fc.title || /bed/i.test(String(fc.title)) ? 'Apply for a flat' : fc.title
         setCfg({
           ...DEFAULT,
           ...fc,
+          brandName,
+          title,
           includedPropertyIds: (fc.includedPropertyIds || []).map(String),
         })
       })

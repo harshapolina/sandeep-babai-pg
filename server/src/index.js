@@ -121,9 +121,62 @@ app.get(
 app.use(notFound);
 app.use(errorHandler);
 
+async function migrateBranding() {
+  try {
+    const { Organization, RegistrationLink } = require('./models');
+    const brand = 'Cozy Nest Stays';
+    const legacy = [/has\s*tracker/i, /^pg\s*platform$/i, /^pg\s*management$/i];
+
+    const orgs = await Organization.find({}).select('name legalName settings.appName');
+    for (const org of orgs) {
+      const app = org.settings?.appName || '';
+      const needs =
+        legacy.some((r) => r.test(org.name || '')) ||
+        legacy.some((r) => r.test(app)) ||
+        !app;
+      if (!needs) continue;
+      org.name = brand;
+      org.legalName = brand;
+      if (!org.settings) org.settings = {};
+      org.settings.appName = brand;
+      org.markModified('settings');
+      await org.save();
+    }
+
+    const links = await RegistrationLink.find({});
+    for (const link of links) {
+      const cfg = link.formConfig || {};
+      const brandNow = cfg.brandName || '';
+      const titleNow = cfg.title || '';
+      const needsBrand = !brandNow || legacy.some((r) => r.test(brandNow));
+      const needsTitle = /bed/i.test(titleNow) || !titleNow;
+      if (!needsBrand && !needsTitle) continue;
+      if (needsBrand) cfg.brandName = brand;
+      if (needsTitle) {
+        cfg.title = 'Apply for a flat';
+        if (!cfg.subtitle || /bed/i.test(cfg.subtitle)) {
+          cfg.subtitle =
+            'One application for all our homes. Pick a property and tell us about you.';
+        }
+        if (!cfg.successMessage || /bed/i.test(cfg.successMessage)) {
+          cfg.successMessage =
+            'Your account is ready. Admin will assign your flat next. You can sign in anytime.';
+        }
+      }
+      link.formConfig = cfg;
+      link.markModified('formConfig');
+      await link.save();
+    }
+    console.log('Branding migration: Cozy Nest Stays applied');
+  } catch (err) {
+    console.warn('Branding migration skipped:', err.message);
+  }
+}
+
 async function startLocal() {
   const PORT = process.env.PORT || 5000;
   await connectDB();
+  await migrateBranding();
   app.listen(PORT, () => {
     console.log(`API running on http://localhost:${PORT}`);
     if (process.env.EMAIL_ENABLED !== 'true') {

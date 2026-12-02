@@ -68,6 +68,10 @@ export default function RegisterPage() {
       showGender: true,
       showNotes: true,
       ...(info?.formConfig || {}),
+      brandName:
+        !info?.formConfig?.brandName || /has\s*tracker/i.test(info.formConfig.brandName)
+          ? 'Cozy Nest Stays'
+          : info.formConfig.brandName,
     }),
     [info]
   )
