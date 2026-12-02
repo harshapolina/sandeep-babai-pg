@@ -77,7 +77,7 @@ async function upsertChunks(orgId, docs) {
 
 async function indexOrganization(org) {
   const orgId = org._id;
-  const appName = org.settings?.appName || org.name || 'Has Tracker';
+  const appName = org.settings?.appName || org.name || 'Cozy Nest Stays';
   const docs = [];
   const keep = [];
 

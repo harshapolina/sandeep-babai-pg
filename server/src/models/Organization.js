@@ -12,7 +12,7 @@ const organizationSchema = new mongoose.Schema(
     country: { type: String, default: 'India' },
     logoUrl: String,
     settings: {
-      appName: { type: String, default: 'Has Tracker' },
+      appName: { type: String, default: 'Cozy Nest Stays' },
       defaultRentDueDay: { type: Number, default: 5 },
       currency: { type: String, default: 'INR' },
       timezone: { type: String, default: 'Asia/Kolkata' },

@@ -1,7 +1,7 @@
 {
-  "name": "pg-management-server",
+  "name": "cozy-nest-stays-server",
   "version": "1.0.0",
-  "description": "PG Management Platform API",
+  "description": "Cozy Nest Stays API",
   "main": "src/index.js",
   "scripts": {
     "dev": "nodemon src/index.js",

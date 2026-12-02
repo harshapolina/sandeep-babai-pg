@@ -22,15 +22,15 @@ async function wipeAll() {
 
 async function seedDemoOrg() {
   const org = await Organization.create({
-    name: 'Has Tracker Demo',
-    legalName: 'Has Tracker Demo',
-    email: 'ops@hastracker.com',
+    name: 'Cozy Nest Stays Demo',
+    legalName: 'Cozy Nest Stays Demo',
+    email: 'ops@cozyneststays.com',
     phone: '+91 98765 43210',
     address: 'Banjara Hills, Hyderabad',
     city: 'Hyderabad',
     state: 'Telangana',
     settings: {
-      appName: 'Has Tracker',
+      appName: 'Cozy Nest Stays',
       defaultRentDueDay: 5,
       currency: 'INR',
       timezone: 'Asia/Kolkata',
@@ -57,8 +57,8 @@ async function seedDemoOrg() {
     },
   });
 
-  const adminEmail = 'admin@hastracker.com';
-  const adminPassword = 'HasTracker@2026';
+  const adminEmail = 'admin@cozyneststays.com';
+  const adminPassword = 'CozyNest@2026';
   const admin = await User.create({
     organization: org._id,
     email: adminEmail,
@@ -70,7 +70,7 @@ async function seedDemoOrg() {
 
   const staff = await User.create({
     organization: org._id,
-    email: 'staff@hastracker.com',
+    email: 'staff@cozyneststays.com',
     passwordHash: await User.hashPassword('Staff@2026'),
     fullName: 'Ravi Maintenance',
     phone: '+91 90000 00002',
@@ -165,7 +165,7 @@ async function seedDemoOrg() {
     permissions: { manageTickets: true, viewReports: false },
   });
 
-  const tenantEmail = 'tenant@hastracker.com';
+  const tenantEmail = 'tenant@cozyneststays.com';
   const tenantPassword = 'Tenant@2026';
   const tenantUser = await User.create({
     organization: org._id,
@@ -230,7 +230,7 @@ async function seedDemoOrg() {
     label: 'Demo master registration',
     createdBy: admin._id,
     formConfig: {
-      brandName: 'Has Tracker',
+      brandName: 'Cozy Nest Stays',
       title: 'Apply for a flat',
       subtitle: 'Demo registration form',
       ctaLabel: 'Submit application',
@@ -241,7 +241,7 @@ async function seedDemoOrg() {
 
   await Announcement.create({
     organization: org._id,
-    title: 'Welcome to Has Tracker Demo',
+    title: 'Welcome to Cozy Nest Stays Demo',
     body: 'This is demo data for exploring the platform.',
     category: 'general',
     scope: 'all',
@@ -253,7 +253,7 @@ async function seedDemoOrg() {
     accounts: [
       { role: 'Admin', email: adminEmail, password: adminPassword },
       { role: 'Tenant', email: tenantEmail, password: tenantPassword },
-      { role: 'Staff', email: 'staff@hastracker.com', password: 'Staff@2026' },
+      { role: 'Staff', email: 'staff@cozyneststays.com', password: 'Staff@2026' },
     ],
   };
 }
@@ -269,7 +269,7 @@ async function seedSandeepEmptyOrg() {
     city: 'Hyderabad',
     state: 'Telangana',
     settings: {
-      appName: 'Has Tracker',
+      appName: 'Cozy Nest Stays',
       defaultRentDueDay: 5,
       currency: 'INR',
       timezone: 'Asia/Kolkata',
@@ -310,7 +310,7 @@ async function seedSandeepEmptyOrg() {
     label: 'Master registration form',
     createdBy: admin._id,
     formConfig: {
-      brandName: 'Has Tracker',
+      brandName: 'Cozy Nest Stays',
       title: 'Apply for a flat',
       subtitle: 'Pick a property and tell us about you.',
       ctaLabel: 'Submit application',

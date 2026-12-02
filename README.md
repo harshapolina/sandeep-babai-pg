@@ -1,8 +1,8 @@
-# Has Tracker — Apartment Management Platform
+# Cozy Nest Stays
 
-Production-oriented **MERN** platform for managing multiple apartment buildings and flats in Hyderabad.
+Production-oriented **MERN** platform for managing apartment buildings and flats.
 
-- **Frontend:** React + TypeScript + Vite + Tailwind (Has Tracker design system)
+- **Frontend:** React + TypeScript + Vite + Tailwind
 - **Backend:** Node.js + Express + JWT RBAC
 - **Database:** MongoDB Atlas (PostgreSQL-style relational modeling via Mongoose)
 
@@ -40,9 +40,9 @@ Demo logins:
 
 | Role   | Email                         | Password      |
 |--------|-------------------------------|---------------|
-| Admin  | admin@pgplatform.local        | Admin@12345   |
-| Tenant | tenant@pgplatform.local       | Tenant@12345  |
-| Staff  | maintenance@pgplatform.local  | Staff@12345   |
+| Admin  | admin@cozyneststays.com       | CozyNest@2026   |
+| Tenant | tenant@cozyneststays.com      | Tenant@2026  |
+| Staff  | staff@cozyneststays.com       | Staff@2026   |
 
 ### 4. Run
 
@@ -55,15 +55,15 @@ npm run dev
 
 ## Portals
 
-- **Admin** `/admin` — dashboard, properties, flats, registrations, tenants, rent, tickets, staff, announcements, reports, settings
-- **Tenant** `/tenant` — home, flat, payments, tickets, announcements, profile
-- **Public registration** `/register/:token` — pending-approval intake (no private tenant data exposed)
+- **Admin** `/admin` ï¿½ dashboard, properties, flats, registrations, tenants, rent, tickets, staff, announcements, reports, settings
+- **Tenant** `/tenant` ï¿½ home, flat, payments, tickets, announcements, profile
+- **Public registration** `/register/:token` ï¿½ pending-approval intake (no private tenant data exposed)
 
 ## Security notes
 
 - Role checks run on the API (`org_admin`, staff roles, `tenant`)
 - Property-scoped staff access via `StaffAssignment`
-- Tenant APIs only return the authenticated tenant’s records
+- Tenant APIs only return the authenticated tenantï¿½s records
 - Flat assignment uses Mongo transactions + a partial unique index so two active tenants cannot share a flat
 - Manual payments are stored as `verificationStatus: manual_recorded` (not gateway-verified)
 - Uploaded files live under `server/uploads/private` and require auth to download

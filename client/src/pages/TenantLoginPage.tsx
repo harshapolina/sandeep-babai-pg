@@ -32,7 +32,7 @@ export default function TenantLoginPage() {
           <p className="text-xs font-semibold uppercase tracking-wide text-primary">
             Tenant access
           </p>
-          <h1 className="mt-2 font-display text-4xl text-text-primary">Has Tracker</h1>
+          <h1 className="mt-2 font-display text-4xl text-text-primary">Cozy Nest Stays</h1>
           <p className="mt-2 text-sm text-text-secondary">
             Sign in with the email you used during registration.
           </p>

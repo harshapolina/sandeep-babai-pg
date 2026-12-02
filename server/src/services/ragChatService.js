@@ -99,7 +99,7 @@ function pickSentences(text, tokens, maxSentences = 2) {
 
   if (!sentences.length) {
     const raw = String(text).replace(/\s+/g, ' ').trim();
-    return raw.length > 240 ? `${raw.slice(0, 237)}…` : raw;
+    return raw.length > 240 ? `${raw.slice(0, 237)}ï¿½` : raw;
   }
 
   const scored = sentences.map((s, idx) => {
@@ -116,19 +116,19 @@ function pickSentences(text, tokens, maxSentences = 2) {
     .sort((a, b) => a.idx - b.idx)
     .map((x) => x.s);
   let joined = out.join(' ').trim();
-  if (joined.length > 280) joined = `${joined.slice(0, 277).trim()}…`;
+  if (joined.length > 280) joined = `${joined.slice(0, 277).trim()}ï¿½`;
   return joined;
 }
 
 function buildLocalAnswer(question, chunks, appName) {
   if (!chunks.length) {
-    return `I don’t have a clear match for that in ${appName} yet. Try a more specific question (like “how do payments work?”), or tap Reindex in Settings ? AI Chatbot.`;
+    return `I donï¿½t have a clear match for that in ${appName} yet. Try a more specific question (like ï¿½how do payments work?ï¿½), or tap Reindex in Settings ? AI Chatbot.`;
   }
 
   const tokens = queryTokens(question);
-  // Always one focused chunk — avoids the same long dump for every ask
+  // Always one focused chunk ï¿½ avoids the same long dump for every ask
   let answer = pickSentences(chunks[0].content, tokens, 2);
-  if (answer && !/[.!?…]$/.test(answer)) answer += '.';
+  if (answer && !/[.!?ï¿½]$/.test(answer)) answer += '.';
   return answer.trim();
 }
 
@@ -189,7 +189,7 @@ async function answerQuestion({ organizationId, question, isAdmin, userName }) {
     };
   }
 
-  const appName = org.settings?.appName || org.name || 'Has Tracker';
+  const appName = org.settings?.appName || org.name || 'Cozy Nest Stays';
   const chunks = await retrieveChunks({ organizationId, question, isAdmin, limit: 3 });
   const context = chunks
     .map((c, i) => `[${i + 1}] (${c.sourceType}) ${c.title}\n${c.content}`)
@@ -197,7 +197,7 @@ async function answerQuestion({ organizationId, question, isAdmin, userName }) {
 
   const system = `You are the in-app assistant for ${appName}.
 Rules:
-- Answer ONLY the user's question in 1–3 short sentences.
+- Answer ONLY the user's question in 1ï¿½3 short sentences.
 - Do NOT dump long lists or repeat unrelated facts.
 - Use only the CONTEXT. If context is weak, say you are not sure.
 - No passwords, SMTP secrets, or invented PII.
@@ -235,7 +235,7 @@ Role: ${isAdmin ? 'staff/admin' : 'tenant'}. Name: ${userName || 'there'}.`;
 
   // Hard cap length so UI never gets a wall of text
   answer = String(answer).trim().replace(/\n{3,}/g, '\n\n');
-  if (answer.length > 500) answer = `${answer.slice(0, 497).trim()}…`;
+  if (answer.length > 500) answer = `${answer.slice(0, 497).trim()}ï¿½`;
 
   return {
     answer,

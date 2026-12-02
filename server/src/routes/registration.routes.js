@@ -236,7 +236,7 @@ router.post(
       organization: link.organization,
       user: user._id,
       type: 'registration',
-      title: 'Welcome to Has Tracker',
+      title: 'Welcome to Cozy Nest Stays',
       body: 'Your account is ready. Sign in anytime � room assignment comes next.',
       link: '/tenant',
     });

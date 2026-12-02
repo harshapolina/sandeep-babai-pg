@@ -62,9 +62,9 @@ export default function AdminLayout() {
       >
         <div className="flex h-16 shrink-0 items-center justify-between border-b border-border px-5">
           <div>
-            <div className="font-display text-xl leading-none text-primary">Has Tracker</div>
+            <div className="font-display text-xl leading-none text-primary">Cozy Nest Stays</div>
             <div className="mt-1 text-[11px] font-semibold uppercase tracking-wide text-neutral">
-              Apartment Management
+              Homes & flats
             </div>
           </div>
           <button

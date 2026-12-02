@@ -11,9 +11,9 @@ function envMailFallback() {
     secure: process.env.SMTP_SECURE === 'true',
     user: process.env.SMTP_USER,
     pass: process.env.SMTP_PASS || '',
-    fromName: process.env.EMAIL_FROM_NAME || process.env.EMAIL_FROM || 'Has Tracker',
+    fromName: process.env.EMAIL_FROM_NAME || process.env.EMAIL_FROM || 'Cozy Nest Stays',
     fromEmail: process.env.EMAIL_FROM || process.env.SMTP_USER,
-    appName: process.env.APP_NAME || 'Has Tracker',
+    appName: process.env.APP_NAME || 'Cozy Nest Stays',
   };
 }
 
@@ -25,7 +25,7 @@ async function getMailConfig(organizationId) {
     .lean();
 
   const mail = org?.settings?.mail || {};
-  const appName = org?.settings?.appName || org?.name || 'Has Tracker';
+  const appName = org?.settings?.appName || org?.name || 'Cozy Nest Stays';
 
   if (mail.enabled && mail.host && mail.user && mail.pass) {
     return {
@@ -111,9 +111,9 @@ async function sendAnnouncementEmail({
   body,
 }) {
   const cfg = await getMailConfig(organizationId);
-  const app = cfg.appName || 'Has Tracker';
+  const app = cfg.appName || 'Cozy Nest Stays';
   const subject = `${app}: ${title}`;
-  const text = `Hi ${tenantName || 'there'},\n\n${title}\n\n${body}\n\n— ${app}`;
+  const text = `Hi ${tenantName || 'there'},\n\n${title}\n\n${body}\n\nï¿½ ${app}`;
   const html = `
     <div style="font-family:Georgia,serif;max-width:560px;margin:0 auto;color:#1C1917">
       <p style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#78716C">${app}</p>

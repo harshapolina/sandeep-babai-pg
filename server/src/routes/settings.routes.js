@@ -38,7 +38,7 @@ function publicSettings(org) {
     state: org.state,
     country: org.country,
     settings: {
-      appName: s.appName || org.name || 'Has Tracker',
+      appName: s.appName || org.name || 'Cozy Nest Stays',
       defaultRentDueDay: s.defaultRentDueDay ?? 5,
       currency: s.currency || 'INR',
       timezone: s.timezone || 'Asia/Kolkata',
@@ -236,7 +236,7 @@ router.post(
     const result = await sendEmail({
       organizationId: req.auth.organizationId,
       to,
-      subject: `${cfg.appName || 'Has Tracker'}  test email`,
+      subject: `${cfg.appName || 'Cozy Nest Stays'}  test email`,
       text: `This is a test email from ${cfg.appName || 'your apartment platform'}. SMTP is working.`,
     });
 

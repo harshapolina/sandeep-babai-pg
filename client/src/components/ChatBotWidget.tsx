@@ -34,7 +34,7 @@ export default function ChatBotWidget({ variant = 'admin' }: { variant?: 'admin'
     {
       id: 'welcome',
       role: 'assistant',
-      text: 'Hi — I’m Has Tracker. Ask anything about this platform. I learn from live data and stay up to date automatically.',
+      text: 'Hi — I’m the Cozy Nest Stays assistant. Ask anything about your stays. I learn from live data and stay up to date automatically.',
     },
   ])
   const bottomRef = useRef<HTMLDivElement>(null)
@@ -106,7 +106,7 @@ export default function ChatBotWidget({ variant = 'admin' }: { variant?: 'admin'
               <Bot size={16} />
             </div>
             <div className="min-w-0 flex-1">
-              <div className="text-sm font-semibold text-text-primary">Has Tracker</div>
+              <div className="text-sm font-semibold text-text-primary">Cozy Nest Stays</div>
               <div className="text-[11px] text-text-secondary">Live knowledge · always learning</div>
             </div>
             <button
@@ -190,10 +190,10 @@ export default function ChatBotWidget({ variant = 'admin' }: { variant?: 'admin'
         type="button"
         onClick={() => setOpen((v) => !v)}
         className="inline-flex h-12 items-center gap-2 rounded-full bg-primary px-4 text-sm font-semibold text-white shadow-[0_10px_28px_rgba(194,65,12,0.35)] transition hover:bg-primary-hover"
-        aria-label="Open Has Tracker"
+        aria-label="Open Cozy Nest Stays"
       >
         {open ? <X size={18} /> : <MessageCircle size={18} />}
-        {open ? 'Close' : 'Has Tracker'}
+        {open ? 'Close' : 'Cozy Nest Stays'}
       </button>
     </div>
   )

@@ -93,7 +93,7 @@ const empty: SettingsForm = {
   address: '',
   city: '',
   state: '',
-  appName: 'Has Tracker',
+  appName: 'Cozy Nest Stays',
   defaultRentDueDay: '5',
   currency: 'INR',
   timezone: 'Asia/Kolkata',
@@ -153,7 +153,7 @@ export default function SettingsPage() {
         address: d.address || '',
         city: d.city || '',
         state: d.state || '',
-        appName: s.appName || d.name || 'Has Tracker',
+        appName: s.appName || d.name || 'Cozy Nest Stays',
         defaultRentDueDay: String(s.defaultRentDueDay ?? 5),
         currency: s.currency || 'INR',
         timezone: s.timezone || 'Asia/Kolkata',
@@ -340,7 +340,7 @@ export default function SettingsPage() {
                   value={form.appName}
                   onChange={(e) => setForm({ ...form, appName: e.target.value })}
                   disabled={!isAdmin}
-                  placeholder="Has Tracker"
+                  placeholder="Cozy Nest Stays"
                 />
                 <Input
                   label="Contact email"
@@ -556,7 +556,7 @@ export default function SettingsPage() {
                     setForm({ ...form, mail: { ...form.mail, fromName: e.target.value } })
                   }
                   disabled={!isAdmin}
-                  placeholder={form.appName || 'Has Tracker'}
+                  placeholder={form.appName || 'Cozy Nest Stays'}
                 />
                 <Input
                   label="From email"

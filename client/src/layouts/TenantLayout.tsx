@@ -29,7 +29,7 @@ export default function TenantLayout() {
       <header className="sticky top-0 z-20 border-b border-border bg-background/90 px-4 py-3 backdrop-blur">
         <div className="flex items-center justify-between">
           <div>
-            <div className="font-display text-lg text-primary">Has Tracker</div>
+            <div className="font-display text-lg text-primary">Cozy Nest Stays</div>
             <div className="text-xs text-text-secondary">Hi, {user?.fullName?.split(' ')[0]}</div>
           </div>
           <div className="flex items-center gap-2">

@@ -16,13 +16,13 @@ async function main() {
   const password = process.env.FRESH_ADMIN_PASSWORD || 'Sandeep@2026';
 
   const org = await Organization.create({
-    name: 'Has Tracker',
-    legalName: 'Has Tracker',
+    name: 'Cozy Nest Stays',
+    legalName: 'Cozy Nest Stays',
     email,
     city: 'Hyderabad',
     state: 'Telangana',
     settings: {
-      appName: 'Has Tracker',
+      appName: 'Cozy Nest Stays',
       defaultRentDueDay: 5,
       currency: 'INR',
       timezone: 'Asia/Kolkata',
@@ -54,7 +54,7 @@ async function main() {
     label: 'Master registration form',
     createdBy: admin._id,
     formConfig: {
-      brandName: 'Has Tracker',
+      brandName: 'Cozy Nest Stays',
       title: 'Apply for a flat',
       subtitle: 'Pick a property and tell us about you.',
       ctaLabel: 'Submit application',

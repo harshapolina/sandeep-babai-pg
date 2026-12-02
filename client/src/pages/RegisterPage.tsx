@@ -52,7 +52,7 @@ export default function RegisterPage() {
 
   const cfg: FormConfig = useMemo(
     () => ({
-      brandName: 'Has Tracker',
+      brandName: 'Cozy Nest Stays',
       title: 'Apply for a flat',
       subtitle: 'One application for all our homes. Pick a property and tell us about you.',
       welcomeMessage: '',

@@ -34,7 +34,7 @@ export default function LoginPage() {
             Staff access
           </p>
           <h1 className="mt-3 font-display text-5xl leading-tight text-text-primary md:text-[64px]">
-            Has Tracker
+            Cozy Nest Stays
           </h1>
           <p className="mt-4 max-w-md text-lg text-text-secondary">
             Sign in to manage properties, rooms, rent, and maintenance.

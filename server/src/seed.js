@@ -25,15 +25,15 @@ async function seed() {
   }
 
   const org = await Organization.create({
-    name: 'Has Tracker',
-    legalName: 'Has Tracker',
-    email: 'ops@hastracker.com',
+    name: 'Cozy Nest Stays',
+    legalName: 'Cozy Nest Stays',
+    email: 'ops@cozyneststays.com',
     phone: '+91 98765 43210',
     address: 'Banjara Hills, Hyderabad',
     city: 'Hyderabad',
     state: 'Telangana',
     settings: {
-      appName: 'Has Tracker',
+      appName: 'Cozy Nest Stays',
       defaultRentDueDay: 5,
       currency: 'INR',
       timezone: 'Asia/Kolkata',
@@ -60,20 +60,20 @@ async function seed() {
     },
   });
 
-  const adminEmail = process.env.SEED_ADMIN_EMAIL || 'admin@hastracker.com';
-  const adminPassword = process.env.SEED_ADMIN_PASSWORD || 'HasTracker@2026';
+  const adminEmail = process.env.SEED_ADMIN_EMAIL || 'admin@cozyneststays.com';
+  const adminPassword = process.env.SEED_ADMIN_PASSWORD || 'CozyNest@2026';
   const admin = await User.create({
     organization: org._id,
     email: adminEmail,
     passwordHash: await User.hashPassword(adminPassword),
-    fullName: process.env.SEED_ADMIN_NAME || 'Has Tracker Admin',
+    fullName: process.env.SEED_ADMIN_NAME || 'Cozy Nest Stays Admin',
     phone: '+91 90000 00001',
     role: 'org_admin',
   });
 
   const staff = await User.create({
     organization: org._id,
-    email: process.env.SEED_STAFF_EMAIL || 'staff@hastracker.com',
+    email: process.env.SEED_STAFF_EMAIL || 'staff@cozyneststays.com',
     passwordHash: await User.hashPassword(
       process.env.SEED_STAFF_PASSWORD || 'Staff@2026'
     ),
@@ -173,7 +173,7 @@ async function seed() {
     },
   });
 
-  const tenantEmail = process.env.SEED_TENANT_EMAIL || 'tenant@hastracker.com';
+  const tenantEmail = process.env.SEED_TENANT_EMAIL || 'tenant@cozyneststays.com';
   const tenantPassword = process.env.SEED_TENANT_PASSWORD || 'Tenant@2026';
   const tenantUser = await User.create({
     organization: org._id,
@@ -265,7 +265,7 @@ async function seed() {
     label: 'Master registration form',
     createdBy: admin._id,
     formConfig: {
-      brandName: 'Has Tracker',
+      brandName: 'Cozy Nest Stays',
       title: 'Apply for a flat',
       subtitle: 'One application for all our homes. Pick a property and tell us about you.',
       ctaLabel: 'Submit application',
@@ -277,7 +277,7 @@ async function seed() {
 
   await Announcement.create({
     organization: org._id,
-    title: 'Welcome to Has Tracker',
+    title: 'Welcome to Cozy Nest Stays',
     body: 'Please keep your ID documents updated and pay rent by the 5th of each month.',
     category: 'general',
     scope: 'all',
@@ -290,7 +290,7 @@ async function seed() {
   console.log('Tenant: ', tenantEmail, '/', tenantPassword);
   console.log(
     'Staff:  ',
-    process.env.SEED_STAFF_EMAIL || 'staff@hastracker.com',
+    process.env.SEED_STAFF_EMAIL || 'staff@cozyneststays.com',
     '/',
     process.env.SEED_STAFF_PASSWORD || 'Staff@2026'
   );

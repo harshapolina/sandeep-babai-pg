@@ -91,9 +91,9 @@ router.post(
           body: announcement.body.slice(0, 160),
           link: '/tenant/announcements',
           meta: { announcementId: announcement._id },
-          // Already emailed above when configured — avoid double send
+          // Already emailed above when configured ï¿½ avoid double send
           sendMail: !mailResult.sent,
-          emailSubject: `${mailCfg.appName || 'Has Tracker'}: ${announcement.title}`,
+          emailSubject: `${mailCfg.appName || 'Cozy Nest Stays'}: ${announcement.title}`,
         });
       }
     }
@@ -104,8 +104,8 @@ router.post(
       email: emailStats,
       message:
         emailStats.sent > 0
-          ? `Published · emailed ${emailStats.sent} tenant(s)`
-          : 'Published · in-app only (configure SMTP in Settings to email)',
+          ? `Published ï¿½ emailed ${emailStats.sent} tenant(s)`
+          : 'Published ï¿½ in-app only (configure SMTP in Settings to email)',
     });
   })
 );

@@ -1,8 +1,8 @@
 {
-  "name": "sandeep-babai-pg",
+  "name": "cozy-nest-stays",
   "version": "1.0.0",
   "private": true,
-  "description": "PG Management Platform — MERN",
+  "description": "Cozy Nest Stays — apartment stays management (MERN)",
   "scripts": {
     "dev": "concurrently -n server,client -c orange,cyan \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
     "dev:server": "npm run dev --prefix server",

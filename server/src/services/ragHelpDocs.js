@@ -1,7 +1,7 @@
 /**
  * Static product help ? always indexed so the bot can explain how the app works.
  */
-function buildHelpDocs(appName = 'Has Tracker') {
+function buildHelpDocs(appName = 'Cozy Nest Stays') {
   return [
     {
       sourceId: 'nav-admin',
@@ -70,7 +70,7 @@ function buildHelpDocs(appName = 'Has Tracker') {
       sourceId: 'chatbot',
       audience: 'all',
       title: 'AI assistant',
-      content: `The ${appName} assistant answers questions about this apartment management platform using live data (properties, flats, announcements, policies, how-to guides). Knowledge reindexes automatically so answers stay current. Admins can force a reindex from Settings ? AI Chatbot.`,
+      content: `The ${appName} assistant answers questions about this apartment stays platform using live data (buildings, flats, announcements, policies, how-to guides). Knowledge reindexes automatically so answers stay current. Admins can force a reindex from Settings → AI Chatbot.`,
       keywords: ['chatbot', 'assistant', 'ai', 'help', 'rag', 'ask'],
     },
   ];

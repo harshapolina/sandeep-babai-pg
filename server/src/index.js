@@ -73,8 +73,8 @@ app.use(
 app.get('/', (req, res) => {
   res.json({
     success: true,
-    service: 'has-tracker-api',
-    message: 'Has Tracker API is running',
+    service: 'cozy-nest-stays-api',
+    message: 'Cozy Nest Stays API is running',
     health: '/api/health',
   });
 });
@@ -82,7 +82,7 @@ app.get('/', (req, res) => {
 app.get('/api/health', (req, res) => {
   res.json({
     success: true,
-    service: 'has-tracker-api',
+    service: 'cozy-nest-stays-api',
     emailConfigured: process.env.EMAIL_ENABLED === 'true',
     time: new Date().toISOString(),
   });

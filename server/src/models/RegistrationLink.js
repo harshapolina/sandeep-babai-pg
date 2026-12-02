@@ -2,12 +2,12 @@ const mongoose = require('mongoose');
 const crypto = require('crypto');
 
 const DEFAULT_FORM_CONFIG = {
-  brandName: 'Has Tracker',
+  brandName: 'Cozy Nest Stays',
   title: 'Apply for a flat',
   subtitle: 'One application for all our homes. Pick a property and tell us about you.',
   welcomeMessage: '',
   ctaLabel: 'Submit application',
-  successTitle: 'You’re in',
+  successTitle: 'Youï¿½re in',
   successMessage:
     'Your account is ready. Admin will assign your flat next. You can sign in anytime.',
   showEmergencyContact: true,
@@ -28,7 +28,7 @@ const registrationLinkSchema = new mongoose.Schema(
       required: true,
       index: true,
     },
-    // Optional when isMaster — applicants pick property on the form
+    // Optional when isMaster ï¿½ applicants pick property on the form
     property: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'Property',
