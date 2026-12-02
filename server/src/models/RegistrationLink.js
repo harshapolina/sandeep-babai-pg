@@ -7,7 +7,7 @@ const DEFAULT_FORM_CONFIG = {
   subtitle: 'One application for all our homes. Pick a property and tell us about you.',
   welcomeMessage: '',
   ctaLabel: 'Submit application',
-  successTitle: 'You�re in',
+  successTitle: "You're in",
   successMessage:
     'Your account is ready. Admin will assign your flat next. You can sign in anytime.',
   showEmergencyContact: true,

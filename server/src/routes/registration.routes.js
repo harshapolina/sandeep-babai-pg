@@ -1,6 +1,7 @@
 const express = require('express');
 const rateLimit = require('express-rate-limit');
 const {
+  Organization,
   RegistrationLink,
   RegistrationSubmission,
   Property,
@@ -25,10 +26,49 @@ const { assignTenantToBed } = require('../services/assignmentService');
 
 const router = express.Router();
 
+const LEGACY_BRAND_NAMES = new Set([
+  '',
+  'Has Tracker',
+  'Has Tracker Demo',
+  'PG Platform',
+  'PG Management',
+]);
+
 function mergeFormConfig(input = {}) {
   const base = { ...DEFAULT_FORM_CONFIG, ...(input && typeof input === 'object' ? input : {}) };
   if (!Array.isArray(base.includedPropertyIds)) base.includedPropertyIds = [];
   return base;
+}
+
+function isLegacyBrand(name) {
+  const n = String(name || '').trim();
+  return !n || LEGACY_BRAND_NAMES.has(n);
+}
+
+/** Keep registration brand in sync with Cozy Nest Stays / org app name */
+async function brandNameForOrg(orgId, currentBrand) {
+  const org = await Organization.findById(orgId).select('name settings.appName').lean();
+  let appName = org?.settings?.appName || org?.name || DEFAULT_FORM_CONFIG.brandName;
+  if (isLegacyBrand(appName)) {
+    appName = DEFAULT_FORM_CONFIG.brandName;
+    await Organization.updateOne(
+      { _id: orgId },
+      {
+        $set: {
+          name: DEFAULT_FORM_CONFIG.brandName,
+          'settings.appName': DEFAULT_FORM_CONFIG.brandName,
+        },
+      }
+    );
+  }
+  if (isLegacyBrand(currentBrand)) return appName;
+  return String(currentBrand).trim();
+}
+
+async function withBrandedFormConfig(orgId, formConfigInput) {
+  const formConfig = mergeFormConfig(formConfigInput);
+  formConfig.brandName = await brandNameForOrg(orgId, formConfig.brandName);
+  return formConfig;
 }
 
 function clientUrl(token) {
@@ -74,7 +114,19 @@ router.get(
       throw new AppError('Registration link is invalid or expired', 404);
     }
 
-    const formConfig = mergeFormConfig(link.formConfig?.toObject?.() || link.formConfig);
+    const formConfig = await withBrandedFormConfig(
+      link.organization,
+      link.formConfig?.toObject?.() || link.formConfig
+    );
+
+    // Persist rename so admin editor + public form stay aligned
+    const storedBrand = link.formConfig?.brandName;
+    if (storedBrand !== formConfig.brandName) {
+      link.formConfig = formConfig;
+      link.markModified('formConfig');
+      await link.save();
+    }
+
     const properties = await listPublicProperties(link.organization, formConfig);
 
     res.json({
@@ -273,17 +325,31 @@ async function getOrCreateMaster(req) {
       link.isMaster = true;
       link.property = undefined;
       link.label = link.label || 'Master application form';
-      link.formConfig = mergeFormConfig(link.formConfig?.toObject?.() || link.formConfig);
+      link.formConfig = await withBrandedFormConfig(
+        req.auth.organizationId,
+        link.formConfig?.toObject?.() || link.formConfig
+      );
+      link.markModified('formConfig');
       await link.save();
     } else {
       link = await RegistrationLink.create({
         organization: req.auth.organizationId,
         isMaster: true,
         label: 'Master application form',
-        formConfig: mergeFormConfig({}),
+        formConfig: await withBrandedFormConfig(req.auth.organizationId, {}),
         createdBy: req.user._id,
         isActive: true,
       });
+    }
+  } else {
+    const branded = await withBrandedFormConfig(
+      req.auth.organizationId,
+      link.formConfig?.toObject?.() || link.formConfig
+    );
+    if (link.formConfig?.brandName !== branded.brandName) {
+      link.formConfig = branded;
+      link.markModified('formConfig');
+      await link.save();
     }
   }
 
