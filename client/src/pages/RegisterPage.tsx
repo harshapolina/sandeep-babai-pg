@@ -50,16 +50,22 @@ export default function RegisterPage() {
   const [form, setForm] = useState(emptyForm)
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
 
-  const cfg: FormConfig = useMemo(
-    () => ({
-      brandName: 'Cozy Nest Stays',
-      title: 'Apply for a flat',
+  const cfg: FormConfig = useMemo(() => {
+    const incoming = info?.formConfig || {}
+    const brandName =
+      !incoming.brandName || /has\s*tracker/i.test(String(incoming.brandName))
+        ? 'Cozy Nest Stays'
+        : String(incoming.brandName)
+    const title =
+      !incoming.title || /bed/i.test(String(incoming.title))
+        ? 'Apply for a flat'
+        : String(incoming.title)
+    return {
       subtitle: 'One application for all our homes. Pick a property and tell us about you.',
       welcomeMessage: '',
       ctaLabel: 'Submit application',
       successTitle: "You're in",
-      successMessage:
-        'Your account is ready. Admin will assign your flat next.',
+      successMessage: 'Your account is ready. Admin will assign your flat next.',
       showEmergencyContact: true,
       requireEmergencyContact: false,
       showMoveInDate: true,
@@ -67,14 +73,11 @@ export default function RegisterPage() {
       showOccupation: true,
       showGender: true,
       showNotes: true,
-      ...(info?.formConfig || {}),
-      brandName:
-        !info?.formConfig?.brandName || /has\s*tracker/i.test(info.formConfig.brandName)
-          ? 'Cozy Nest Stays'
-          : info.formConfig.brandName,
-    }),
-    [info]
-  )
+      ...incoming,
+      brandName,
+      title,
+    }
+  }, [info])
 
   const selectedProperty = useMemo(
     () => (info?.properties || []).find((p: any) => String(p.id) === form.propertyId),
