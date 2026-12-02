@@ -123,50 +123,96 @@ app.use(errorHandler);
 
 async function migrateBranding() {
   try {
-    const { Organization, RegistrationLink } = require('./models');
+    const {
+      Organization,
+      RegistrationLink,
+      Announcement,
+      Notification,
+      User,
+      Tenant,
+      KnowledgeChunk,
+    } = require('./models');
     const brand = 'Cozy Nest Stays';
-    const legacy = [/has\s*tracker/i, /^pg\s*platform$/i, /^pg\s*management$/i];
 
-    const orgs = await Organization.find({}).select('name legalName settings.appName');
+    const scrub = (text) => {
+      if (typeof text !== 'string') return text;
+      return text
+        .replace(/hastracker\.com/gi, 'cozyneststays.com')
+        .replace(/cozy\s+nest\s+stays\.com/gi, 'cozyneststays.com')
+        .replace(/Has\s*Tracker\s*Demo/gi, brand)
+        .replace(/Has\s*Tracker/gi, brand)
+        .replace(/Apply for a bed/gi, 'Apply for a flat')
+        .replace(/Welcome to Cozy Nest Stays Demo/gi, `Welcome to ${brand}`);
+    };
+
+    const orgs = await Organization.find({});
     for (const org of orgs) {
-      const app = org.settings?.appName || '';
-      const needs =
-        legacy.some((r) => r.test(org.name || '')) ||
-        legacy.some((r) => r.test(app)) ||
-        !app;
-      if (!needs) continue;
       org.name = brand;
       org.legalName = brand;
       if (!org.settings) org.settings = {};
       org.settings.appName = brand;
+      if (org.email) org.email = scrub(org.email);
       org.markModified('settings');
       await org.save();
     }
 
     const links = await RegistrationLink.find({});
     for (const link of links) {
-      const cfg = link.formConfig || {};
-      const brandNow = cfg.brandName || '';
-      const titleNow = cfg.title || '';
-      const needsBrand = !brandNow || legacy.some((r) => r.test(brandNow));
-      const needsTitle = /bed/i.test(titleNow) || !titleNow;
-      if (!needsBrand && !needsTitle) continue;
-      if (needsBrand) cfg.brandName = brand;
-      if (needsTitle) {
-        cfg.title = 'Apply for a flat';
-        if (!cfg.subtitle || /bed/i.test(cfg.subtitle)) {
-          cfg.subtitle =
-            'One application for all our homes. Pick a property and tell us about you.';
-        }
-        if (!cfg.successMessage || /bed/i.test(cfg.successMessage)) {
-          cfg.successMessage =
-            'Your account is ready. Admin will assign your flat next. You can sign in anytime.';
-        }
-      }
+      const cfg = { ...(link.formConfig?.toObject?.() || link.formConfig || {}) };
+      cfg.brandName = brand;
+      cfg.title = 'Apply for a flat';
+      cfg.subtitle =
+        'One application for all our homes. Pick a property and tell us about you.';
+      cfg.successMessage =
+        'Your account is ready. Admin will assign your flat next. You can sign in anytime.';
       link.formConfig = cfg;
       link.markModified('formConfig');
       await link.save();
     }
+
+    for (const doc of await Announcement.find({})) {
+      const title = scrub(doc.title);
+      const body = scrub(doc.body);
+      if (title !== doc.title || body !== doc.body) {
+        doc.title = title;
+        doc.body = body;
+        await doc.save();
+      }
+    }
+
+    for (const doc of await Notification.find({})) {
+      const title = scrub(doc.title);
+      const body = scrub(doc.body);
+      if (title !== doc.title || body !== doc.body) {
+        doc.title = title;
+        doc.body = body;
+        await doc.save();
+      }
+    }
+
+    for (const doc of await User.find({ email: /hastracker\.com/i })) {
+      doc.email = scrub(doc.email);
+      if (doc.fullName) doc.fullName = scrub(doc.fullName);
+      await doc.save();
+    }
+
+    for (const doc of await Tenant.find({
+      $or: [{ email: /hastracker\.com/i }, { fullName: /has\s*tracker/i }],
+    })) {
+      if (doc.email) doc.email = scrub(doc.email);
+      if (doc.fullName) doc.fullName = scrub(doc.fullName);
+      await doc.save();
+    }
+
+    // Force chatbot knowledge to rebuild under the new brand
+    await KnowledgeChunk.deleteMany({
+      $or: [
+        { title: /has\s*tracker/i },
+        { content: /has\s*tracker/i },
+        { content: /hastracker\.com/i },
+      ],
+    });
+
     console.log('Branding migration: Cozy Nest Stays applied');
   } catch (err) {
     console.warn('Branding migration skipped:', err.message);

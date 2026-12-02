@@ -42,12 +42,21 @@ export default function AdminLayout() {
   const location = useLocation()
   const [open, setOpen] = useState(false)
   const [unread, setUnread] = useState(0)
+  const [appName, setAppName] = useState('Cozy Nest Stays')
   const lockPageScroll = location.pathname.startsWith('/admin/settings')
 
   useEffect(() => {
     api
       .get('/notifications')
       .then((r) => setUnread(r.data.unreadCount || 0))
+      .catch(() => {})
+    api
+      .get('/settings')
+      .then((r) => {
+        const name = r.data.data?.settings?.appName || r.data.data?.name
+        if (name) setAppName(name)
+        document.title = name || 'Cozy Nest Stays'
+      })
       .catch(() => {})
   }, [])
 
@@ -62,7 +71,7 @@ export default function AdminLayout() {
       >
         <div className="flex h-16 shrink-0 items-center justify-between border-b border-border px-5">
           <div>
-            <div className="font-display text-xl leading-none text-primary">Cozy Nest Stays</div>
+            <div className="font-display text-xl leading-none text-primary">{appName}</div>
             <div className="mt-1 text-[11px] font-semibold uppercase tracking-wide text-neutral">
               Homes & flats
             </div>

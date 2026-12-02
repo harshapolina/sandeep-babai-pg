@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
 import {
   Bell,
@@ -10,6 +11,7 @@ import {
   User,
 } from 'lucide-react'
 import { useAuth } from '../lib/auth'
+import api from '../lib/api'
 import { cn } from '../components/ui'
 
 const nav = [
@@ -23,13 +25,25 @@ const nav = [
 
 export default function TenantLayout() {
   const { user, logout } = useAuth()
+  const [appName, setAppName] = useState('Cozy Nest Stays')
+
+  useEffect(() => {
+    api
+      .get('/settings')
+      .then((r) => {
+        const name = r.data.data?.settings?.appName || r.data.data?.name
+        if (name) setAppName(name)
+        document.title = name || 'Cozy Nest Stays'
+      })
+      .catch(() => {})
+  }, [])
 
   return (
     <div className="mx-auto min-h-screen max-w-lg bg-background pb-24">
       <header className="sticky top-0 z-20 border-b border-border bg-background/90 px-4 py-3 backdrop-blur">
         <div className="flex items-center justify-between">
           <div>
-            <div className="font-display text-lg text-primary">Cozy Nest Stays</div>
+            <div className="font-display text-lg text-primary">{appName}</div>
             <div className="text-xs text-text-secondary">Hi, {user?.fullName?.split(' ')[0]}</div>
           </div>
           <div className="flex items-center gap-2">
